@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoryCraft - Create Your Own Stories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #837dff;
+            --primary-dark: #564fd3;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --light: #F8F9FC;
+            --dark: #2A2A3C;
+            --grey: #f0f0f7;
+            --text: #333344;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f5 100%);
+            min-height: 100vh;
+            color: var(--text);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            background: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--grey);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            font-size: 30px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .page {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border: 1px solid var(--grey);
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 34px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            color: var(--dark);
+            margin-bottom: 18px;
+            font-size: 26px;
+            font-weight: 600;
+        }
+        
+        h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .welcome-banner {
+            text-align: center;
+            padding: 50px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-banner h1 {
+            color: white;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-banner p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .option-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--grey);
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-card i {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            background: var(--light);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            text-align: center;
+        }
+        
+        .option-card h3 {
+            margin-bottom: 12px;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--grey);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            color: var(--text);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #e55a76;
+        }
+        
+        .story-output {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            border-left: 4px solid var(--primary);
+            line-height: 1.7;
+            white-space: pre-line;
+            font-size: 17px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--light);
+            padding: 8px;
+            border-radius: 12px;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .story-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--grey);
+            transition: transform 0.3s ease;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .story-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+        
+        .story-card p {
+            color: var(--text);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--primary);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 15px;
+            border-top: 1px solid var(--grey);
+        }
+        
+        .character-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .success-message {
+            background: #4CC9F0;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .collaboration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .friend-list {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .friend-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--grey);
+        }
+        
+        .friend-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .invite-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .invite-input input {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 18px;
+            }
+            
+            .welcome-banner {
+                padding: 30px 20px;
+            }
+            
+            .welcome-banner h1 {
+                font-size: 30px;
+            }
+            
+            .collaboration-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>StoryCraft</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="generate">Generate Story</a></li>
+                    <li><a href="#" class="nav-link" data-page="stories">My Stories</a></li>
+                    <li><a href="#" class="nav-link" data-page="author">Author's Corner</a></li>
+                    
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Home Page -->
+        <div class="page active" id="home-page">
+            <div class="welcome-banner">
+                <h1>Welcome to StoryCraft</h1>
+                <p>Unleash your imagination and create captivating stories with our AI assistant</p>
+            </div>
+            
+            <div class="card">
+                <h2>About StoryCraft</h2>
+                <p>StoryCraft is an innovative platform that empowers writers of all levels to create engaging stories. Whether you want to generate a complete story based on your ideas, collaborate with our AI to write a story together, or simply manage your collection of stories, StoryCraft provides the tools you need.</p>
+                <p>Our AI engine can generate stories of any genre, length, and complexity. You can provide the initial ideas and let our AI do the rest, or work together with the AI to craft something truly unique.</p>
+                <p><strong>© 2025 StoryCraft Studios. All rights reserved.</strong></p>
+            </div>
+            
+            <div class="options-grid">
+                <div class="option-card" data-page="generate">
+                    <i class="fas fa-magic"></i>
+                    <h3>Generate Story</h3>
+                    <p>Create a complete story with AI based on your inputs and preferences</p>
+                </div>
+                
+                <div class="option-card" data-page="author">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h3>Write with AI</h3>
+                    <p>Start writing and let AI help you complete your story</p>
+                </div>
+                
+                <div class="option-card" data-page="collaborate">
+                    <i class="fas fa-users"></i>
+                    <h3>Collaborate</h3>
+                    <p>Invite friends to write stories together in real-time</p>
+                </div>
+                
+                <div class="option-card" data-page="stories">
+                    <i class="fas fa-book"></i>
+                    <h3>My Stories</h3>
+                    <p>View and manage all your created stories</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Recent Activity</h2>
+                <p>You haven't created any stories yet. Start by generating a new story or writing one with AI assistance!</p>
+                <div class="tag">Fantasy</div>
+                <div class="tag">Adventure</div>
+                <div class="tag">Mystery</div>
+                <div class="tag">Sci-Fi</div>
+                <div class="tag">Historical</div>
+                <div class="tag">Comedy</div>
+                <div class="tag">Thriller</div>
+                <div class="tag">Drama</div>
+            </div>
+        </div>
+
+        <!-- Generate Story Page -->
+        <div class="page" id="generate-page">
+            <div class="card">
+                <h1>Generate a New Story</h1>
+                <p>Provide the details below and our AI will create a unique story for you.</p>
+                
+                <div class="form-group">
+                    <label for="title">Story Title</label>
+                    <input type="text" id="title" placeholder="Enter a title for your story">
+                </div>
+                
+                <div class="form-group">
+                    <label for="theme">Story Theme</label>
+                    <select id="theme">
+                        <option value="fantasy">Fantasy</option>
+                        <option value="sci-fi">Science Fiction</option>
+                        <option value="mystery">Mystery</option>
+                        <option value="romance">Romance</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="horror">Horror</option>
+                        <option value="historical">Historical</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="thriller">Thriller</option>
+                        <option value="drama">Drama</option>
+                        <option value="fairy-tale">Fairy Tale</option>
+                        <option value="superhero">Superhero</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="character-count">Number of Characters</label>
+                    <input type="number" id="character-count" min="1" max="10" value="3" onchange="updateCharacterInputs()">
+                </div>
+                
+                <div id="character-inputs" class="character-inputs">
+                    <!-- Character inputs will be generated here -->
+                </div>
+                
+                <div class="form-group">
+                    <label for="villain">Villain Name</label>
+                    <input type="text" id="villain" placeholder="Enter the villain's name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="length">Story Length</label>
+                    <select id="length">
+                        <option value="short">Short (1-2 paragraphs)</option>
+                        <option value="medium" selected>Medium (3-5 paragraphs)</option>
+                        <option value="long">Long (6+ paragraphs)</option>
+                    </select>
+                </div>
+                
+                <button onclick="generateStory()"><i class="fas fa-wand-magic-sparkles"></i> Generate Story</button>
+            </div>
+            
+            <div class="card" id="story-output-container" style="display: none;">
+                <h2>Your Generated Story</h2>
+                <div class="story-output" id="story-output">
+                    <!-- Story will be generated here -->
+                </div>
+                
+                <div class="success-message" id="success-message">
+                    <i class="fas fa-check-circle"></i> Your story has been generated and saved to your stories!
+                </div>
+            </div>
+        </div>
+
+        <!-- Stories Page -->
+        <div class="page" id="stories-page">
+            <div class="card">
+                <h1>My Stories</h1>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="ai-stories">AI Generated Stories</div>
+                    <div class="tab" data-tab="my-stories">My Written Stories</div>
+                    
+                </div>
+                
+                <div id="ai-stories-tab">
+                    <div class="stories-grid" id="ai-stories-container">
+                        <!-- AI generated stories will appear here -->
+                    </div>
+                </div>
+                
+                <div id="my-stories-tab" style="display: none;">
+                    <p>You haven't written any stories yet. Visit the Author's Corner to get started!</p>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <!-- Author's Corner Page -->
+        <div class="page" id="author-page">
+            <div class="card">
+                <h1>Author's Corner</h1>
+                <p>Start writing your story and let our AI help you complete it when you need inspiration.</p>
+                
+                <div class="form-group">
+                    <label for="author-title">Story Title</label>
+                    <input type="text" id="author-title" placeholder="Enter a title for your story">
+                </div>
+                
+                <div class="form-group">
+                    <label for="author-theme">Story Theme</label>
+                    <select id="author-theme">
+                        <option value="fantasy">Fantasy</option>
+                        <option value="sci-fi">Science Fiction</option>
+                        <option value="mystery">Mystery</option>
+                        <option value="romance">Romance</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="horror">Horror</option>
+                        <option value="historical">Historical</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="thriller">Thriller</option>
+                        <option value="drama">Drama</option>
+                        <option value="fairy-tale">Fairy Tale</option>
+                        <option value="superhero">Superhero</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="story-content">Your Story (Write at least a few paragraphs)</label>
+                    <textarea id="story-content" rows="10" placeholder="Begin writing your story here..."></textarea>
+                </div>
+                
+                <button onclick="completeStory()"><i class="fas fa-robot"></i> Complete with AI</button>
+            </div>
+            
+            <div class="card" id="completed-story-container" style="display: none;">
+                <h2>Your Completed Story</h2>
+                <div class="story-output" id="completed-story">
+                    <!-- Completed story will appear here -->
+                </div>
+                
+                <div class="success-message">
+                    <i class="fas fa-check-circle"></i> Your story has been completed and saved to your stories!
+                </div>
+            </div>
+        </div>
+
+                                                                  </div>
+                                <button style="width: 100%; margin-top: 10px;">Continue Writing</button>
+                            </div>
+                            <div class="story-card">
+                                <h3>Space Odyssey</h3>
+                                <p>Collaborating with Sam on a sci-fi epic set in the 25th century...</p>
+                                <div class="story-meta">
+                                    <span class="tag">Sci-Fi</span>
+                                    <span>3 collaborators</span>
+                                </div>
+                                <button style="width: 100%; margin-top: 10px;">Continue Writing</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="new-collab-title">Start New Collaboration</label>
+                            <input type="text" id="new-collab-title" placeholder="Enter story title">
+                            <select id="new-collab-theme" style="margin-top: 10px;">
+                                <option value="fantasy">Fantasy</option>
+                                <option value="sci-fi">Science Fiction</option>
+                                <option value="mystery">Mystery</option>
+                                <option value="romance">Romance</option>
+                                <option value="adventure">Adventure</option>
+                            </select>
+                            <button style="width: 100%; margin-top: 10px;" onclick="startNewCollaboration()">Start New Story</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 StoryCraft Studios | Unleash Your Imagination | Made with <i class="fas fa-heart" style="color: var(--secondary);"></i> by creative storytellers</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize character inputs and stories
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCharacterInputs();
+            setupNavigation();
+            loadStories();
+        });
+        
+        // Set up navigation
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const optionCards = document.querySelectorAll('.option-card');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    navigateTo(pageId);
+                    
+                    // Update active class
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            optionCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    navigateTo(pageId);
+                    
+                    // Update active class in navigation
+                    navLinks.forEach(l => {
+                        l.classList.remove('active');
+                        if (l.getAttribute('data-page') === pageId) {
+                            l.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Set up tab switching on Stories page
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding tab content
+                    document.getElementById('my-stories-tab').style.display = 'none';
+                    document.getElementById('ai-stories-tab').style.display = 'none';
+                    document.getElementById('collab-stories-tab').style.display = 'none';
+                    document.getElementById(`${tabId}-tab`).style.display = 'block';
+                });
+            });
+        }
+        
+        // Navigate to specific page
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // If navigating to stories page, refresh the stories list
+            if (pageId === 'stories') {
+                loadStories();
+            }
+        }
+        
+        // Update character inputs based on selected count
+        function updateCharacterInputs() {
+            const count = parseInt(document.getElementById('character-count').value);
+            const container = document.getElementById('character-inputs');
+            container.innerHTML = '';
+            
+            for (let i = 1; i <= count; i++) {
+                const input = document.createElement('div');
+                input.classList.add('form-group');
+                input.innerHTML = `
+                    <label for="character-${i}">Character ${i} Name</label>
+                    <input type="text" id="character-${i}" placeholder="Enter character ${i} name">
+                `;
+                container.appendChild(input);
+            }
+        }
+        
+        // Generate story based on user inputs
+        function generateStory() {
+            const title = document.getElementById('title').value || 'Untitled Story';
+            const theme = document.getElementById('theme').value;
+            const villain = document.getElementById('villain').value || 'The Shadow';
+            const length = document.getElementById('length').value;
+            
+            // Get character names
+            const characterCount = parseInt(document.getElementById('character-count').value);
+            const characters = [];
+            for (let i = 1; i <= characterCount; i++) {
+                const characterName = document.getElementById(`character-${i}`).value || `Character ${i}`;
+                characters.push(characterName);
+            }
+            
+            // Generate story based on inputs
+            const story = generateStoryContent(title, theme, characters, villain, length);
+            
+            // Display the story
+            document.getElementById('story-output').textContent = story;
+            document.getElementById('story-output-container').style.display = 'block';
+            
+            // Show success message
+            document.getElementById('success-message').style.display = 'block';
+            
+            // Save the story
+            saveStory(title, theme, story, 'ai');
+            
+            // Scroll to story
+            document.getElementById('story-output-container').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Complete story with AI
+        function completeStory() {
+            const title = document.getElementById('author-title').value || 'Untitled Story';
+            const content = document.getElementById('story-content').value;
+            
+            if (content.length < 100) {
+                alert('Please write at least a few paragraphs for the AI to continue your story.');
+                return;
+            }
+            
+            // Generate completion (in a real app, this would call an AI API)
+            const completion = generateCompletion(content);
+            
+            // Display the completed story
+            document.getElementById('completed-story').textContent = content + '\n\n' + completion;
+            document.getElementById('completed-story-container').style.display = 'block';
+            
+            // Save the story
+            saveStory(title, 'user-defined', content + '\n\n' + completion, 'user');
+            
+            // Scroll to completion
+            document.getElementById('completed-story-container').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Save story to localStorage
+        function saveStory(title, theme, content, type) {
+            const stories = JSON.parse(localStorage.getItem('stories')) || [];
+            const newStory = {
+                id: Date.now(),
+                title,
+                theme,
+                content,
+                type,
+                date: new Date().toLocaleDateString()
+            };
+            
+            stories.push(newStory);
+            localStorage.setItem('stories', JSON.stringify(stories));
+        }
+        
+        // Load stories from localStorage
+        function loadStories() {
+            const stories = JSON.parse(localStorage.getItem('stories')) || [];
+            const aiStoriesContainer = document.getElementById('ai-stories-container');
+            
+            // Clear existing stories
+            aiStoriesContainer.innerHTML = '';
+            
+            // Filter and display AI stories
+            const aiStories = stories.filter(story => story.type === 'ai');
+            
+            if (aiStories.length === 0) {
+                aiStoriesContainer.innerHTML = '<p>You haven\'t generated any AI stories yet. Generate your first story now!</p>';
+                return;
+            }
+            
+            aiStories.forEach(story => {
+                const storyCard = document.createElement('div');
+                storyCard.classList.add('story-card');
+                storyCard.innerHTML = `
+                    <h3>${story.title}</h3>
+                    <p>${story.content.substring(0, 150)}...</p>
+                    <div class="story-meta">
+                        <span class="tag">${story.theme}</span>
+                        <span>${story.date}</span>
+                    </div>
+                `;
+                aiStoriesContainer.appendChild(storyCard);
+            });
+        }
+        
+        // Function to generate story content (simulated AI)
+        function generateStoryContent(title, theme, characters, villain, length) {
+            // Different story introductions based on theme
+            const introductions = {
+                fantasy: `In the mystical land of Eldoria, where magic flowed through the rivers and ancient forests whispered secrets, a great darkness was stirring. ${characters[0] || 'A young apprentice'} discovered they possessed a rare gift that could save the kingdom from ${villain}, the sorcerer who sought to plunge the world into eternal night.`,
+                'sci-fi': `In the year 2257, humanity had spread across the galaxy, establishing colonies on distant worlds. Aboard the starship Odyssey, ${characters[0] || 'Captain Nova'} received a distress signal from the research facility on Titan. The message was fragmented, but one name came through clearly: ${villain}.`,
+                mystery: `The old Winchester Manor had stood abandoned for decades, until the mysterious disappearance of its new owner, billionaire ${villain}. Renowned detective ${characters[0] || 'Arthur Wells'} was called to investigate, accompanied by ${characters[1] || 'journalist Sarah Mills'} and ${characters[2] || 'historian Professor Finch'}.`,
+                romance: `In the charming town of Willow Creek, where destiny seemed to weave its magic through every encounter, ${characters[0] || 'Emma'} found herself unexpectedly drawn to ${characters[1] || 'James'}, despite the complications brought by ${villain}, whose interference threatened to keep them apart.`,
+                adventure: `Deep in the heart of the Amazon rainforest, where ancient secrets lay hidden beneath dense canopies, ${characters[0] || 'explorer Alex Rivera'} embarked on a quest to find the lost city of Gold, unaware that ${villain} was hot on their trail, seeking to claim the treasure for themselves.`,
+                horror: `The old Blackwell Asylum had been closed for years, its dark history buried along with its secrets. When ${characters[0] || 'a group of friends'} decided to explore the abandoned building, they unknowingly awakened ${villain}, an entity that had been trapped within its walls for decades.`,
+                historical: `During the tumultuous times of the French Revolution, ${characters[0] || 'a young aristocrat'} found their world turned upside down. Forced to flee Paris, they encountered ${characters[1] || 'a revolutionary'} who showed them the harsh realities of life outside the palace walls. Meanwhile, ${villain} plotted to use the chaos for their own gain.`,
+                comedy: `In the quirky town of Sunnyville, where the unusual was usual, ${characters[0] || 'a well-meaning but clumsy inventor'} created a device that was supposed to make life easier. Instead, it caused a series of hilarious mishaps that caught the attention of ${villain}, who saw an opportunity to turn the invention to their advantage.`,
+                thriller: `When ${characters[0] || 'a investigative journalist'} received an anonymous tip about ${villain}'s illegal activities, they knew this could be the story of a lifetime. But as they dug deeper, they found themselves in a dangerous game of cat and mouse that threatened everything they held dear.`,
+                drama: `In a small coastal town where everyone knew everyone else's business, ${characters[0] || 'a returning prodigal'} found that time hadn't healed all wounds. Old rivalries resurfaced when ${villain} returned to town, threatening to expose secrets that could tear families apart.`,
+                'fairy-tale': `In a kingdom where animals spoke and magic was as common as sunlight, ${characters[0] || 'a humble peasant'} discovered they were the chosen one prophesied to defeat ${villain}, the wicked enchantress who had cursed the land with eternal winter.`,
+                superhero: `In Metro City, where superheroes and villains were part of daily life, ${characters[0] || 'an ordinary citizen'} suddenly developed extraordinary abilities. But just as they were learning to control their powers, ${villain} emerged with a plan that threatened the entire city.`
+            };
+            
+            // Generate the story based on the selected theme
+            let intro = introductions[theme] || `Once upon a time, in a world not so different from our own, there lived ${characters.join(', ')}, who faced a great challenge from ${villain}.`;
+            
+            // Middle parts based on length
+            let middle = '';
+            let paragraphCount = 3; // Default medium length
+            
+            if (length === 'short') paragraphCount = 2;
+            else if (length === 'long') paragraphCount = 6;
+            
+            for (let i = 0; i < paragraphCount; i++) {
+                middle += `\n\nThis is paragraph ${i+1} of the story. ${characters[0] || 'The protagonist'} faced challenges and grew as a character. They encountered ${villain} in various ways, each time learning more about themselves and their companions. The plot thickened with unexpected twists and turns that kept the readers engaged until the very end.`;
+            }
+            
+            // Conclusion
+            const conclusion = `\n\nIn the end, ${characters[0] || 'the hero'} managed to outsmart ${villain}, not through brute force but through clever strategy and the bonds they had formed with their companions.
+
+The world was safe once more, but our heroes were forever changed by their experiences. They returned home as different people, carrying with them the memories of their incredible journey.
+
+And though ${villain} was defeated, a hint of their influence remained in the world, suggesting that perhaps one day, the story might continue...`;
+            
+            return intro + middle + conclusion;
+        }
+        
+        // Function to generate story completion (simulated AI)
+        function generateCompletion(content) {
+            return `[AI Completion]
+
+The AI has analyzed your writing and generated the following continuation:
+
+As the story progressed, new challenges emerged that tested the characters in ways they hadn't anticipated. Each decision they made carried weight, influencing the direction of their journey.
+
+The narrative took unexpected turns, introducing elements that deepened the plot and added layers to the existing storyline. Characters faced moral dilemmas and personal growth opportunities that made them more relatable and complex.
+
+The AI ensured consistency with your established tone and style while introducing fresh ideas that complemented your original vision. Subplots were resolved satisfyingly, and character arcs reached their natural conclusions.
+
+In the final chapters, all the pieces came together in a cohesive resolution that honored the themes you established while providing a fulfilling ending that left room for imagination.
+
+The completed story maintained the essence of your initial writing while expanding the world and narrative in meaningful ways.`;
+        }
+        
+        // Collaboration functions
+        function inviteFriend() {
+            const email = document.getElementById('friend-email').value;
+            if (email) {
+                alert(`Invitation sent to ${email}!`);
+                document.getElementById('friend-email').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+        
+        function startNewCollaboration() {
+            const title = document.getElementById('new-collab-title').value;
+            const theme = document.getElementById('new-collab-theme').value;
+            
+            if (title) {
+                alert(`New collaborative story "${title}" created! You can now invite friends to work on it with you.`);
+                document.getElementById('new-collab-title').value = '';
+            } else {
+                alert('Please enter a title for your new story.');
+            }
+        }
+    </script>
+</body>
+</html>
